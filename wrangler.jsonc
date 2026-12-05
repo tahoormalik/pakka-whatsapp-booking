@@ -1,0 +1,41 @@
+{
+  "name": "pakka",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Bundle the self-hosted heading font (src/assets/*.woff2) as binary data.
+  "rules": [{ "type": "Data", "globs": ["**/*.woff2"], "fallthrough": true }],
+  // Live at https://pakka.pakkahq.workers.dev. No per-version preview links.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Reminder job, every 5 minutes (UTC). Also purges old demo bookings once an hour.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Per-IP rate limits (free): 5 login tries and 5 bookings per minute.
+  "ratelimits": [
+    { "name": "LOGIN_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "BOOKING_LIMITER", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "whatsapp_booking",
+      // Fill in after: npx wrangler d1 create whatsapp_booking
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Public, non-secret settings. Safe to commit.
+  "vars": {
+    // Name shown on the website header and footer.
+    "BRAND_NAME": "Pakka",
+    // Your WhatsApp number for the "Message me" button, digits only with country code (e.g. 923001234567).
+    // Leave empty to hide the button.
+    "CONTACT_WHATSAPP": "",
+    // Slug of the public demo business (see migrations/0002_seed_demo.sql).
+    "DEMO_SLUG": "demo",
+    // Max real WhatsApp messages the public demo may send per day (protects your Meta bill).
+    "DEMO_DAILY_SEND_CAP": "20"
+  }
+  // Secrets (set with `npx wrangler secret put NAME`, never here):
+  // WA_TOKEN, WA_PHONE_NUMBER_ID, WA_VERIFY_TOKEN, WA_APP_SECRET, SESSION_SECRET
+}

@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local development (`cp .dev.vars.example .dev.vars`).
+# In production set each one with: npx wrangler secret put NAME
+#
+# WhatsApp Cloud API (from your Meta app > WhatsApp > API Setup).
+# Leave the WA_* values empty and the app still works: bookings are saved and the
+# message that WOULD be sent is logged as "skipped" instead of being sent.
+WA_TOKEN=
+WA_PHONE_NUMBER_ID=
+# Any random string you choose; paste the same value in Meta's webhook settings.
+WA_VERIFY_TOKEN=
+# Meta app > Settings > Basic > App secret. Used to verify webhook signatures.
+WA_APP_SECRET=
+
+# Signs staff login cookies. Any long random string, e.g. `openssl rand -hex 32`.
+SESSION_SECRET=local-dev-only-change-me
